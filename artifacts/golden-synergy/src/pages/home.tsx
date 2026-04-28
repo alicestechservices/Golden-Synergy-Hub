@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -46,8 +47,15 @@ export default function Home() {
           <div className="font-serif text-primary text-xl tracking-wide">
             Golden Synergy
           </div>
-          <div className="hidden md:block font-sans text-xs tracking-[0.2em] text-primary uppercase">
-            By CannonBalm Australia
+          <div className="hidden md:flex items-center gap-6">
+            <Link href="/process">
+              <span className="font-sans text-xs tracking-[0.2em] text-primary uppercase hover:text-primary/70 transition-colors cursor-pointer">
+                Our Process
+              </span>
+            </Link>
+            <span className="font-sans text-xs tracking-[0.2em] text-primary/40 uppercase">
+              By CannonBalm Australia
+            </span>
           </div>
           <Button 
             onClick={scrollToForm}
