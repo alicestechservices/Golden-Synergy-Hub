@@ -94,6 +94,7 @@ interface CanvasContentProps {
   canvasCta: string;
   productImage: string | null;
   imagePosition: ImagePosition;
+  imageOpacity: number;
   presetId: number;
 }
 
@@ -108,7 +109,7 @@ function CtaLines({ text }: { text: string }) {
   );
 }
 
-function SquareLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, imagePosition, presetId }: CanvasContentProps) {
+function SquareLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, imagePosition, imageOpacity, presetId }: CanvasContentProps) {
   const hasImage = !!productImage;
   const isBg = hasImage && imagePosition === "background";
   const isRight = hasImage && imagePosition === "right";
@@ -123,7 +124,7 @@ function SquareLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, 
       {/* Background image mode */}
       {isBg && (
         <>
-          <img src={productImage!} alt="Product" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 0 }} crossOrigin="anonymous" />
+          <img src={productImage!} alt="Product" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 0, opacity: imageOpacity / 100 }} crossOrigin="anonymous" />
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(251,248,241,0.72)', zIndex: 1 }} />
         </>
       )}
@@ -142,6 +143,7 @@ function SquareLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, 
             borderRadius: '4px',
             boxShadow: '0 8px 48px rgba(45,36,24,0.18)',
             zIndex: 2,
+            opacity: imageOpacity / 100,
           }}
         >
           <img src={productImage!} alt="Product" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} crossOrigin="anonymous" />
@@ -189,7 +191,7 @@ function SquareLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, 
   );
 }
 
-function StoryLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, imagePosition, presetId }: CanvasContentProps) {
+function StoryLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, imagePosition, imageOpacity, presetId }: CanvasContentProps) {
   const hasImage = !!productImage;
   const isBg = hasImage && imagePosition === "background";
   const showTopBlock = hasImage && !isBg;
@@ -201,7 +203,7 @@ function StoryLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, i
       {/* Background image mode */}
       {isBg && (
         <>
-          <img src={productImage!} alt="Product" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 0 }} crossOrigin="anonymous" />
+          <img src={productImage!} alt="Product" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 0, opacity: imageOpacity / 100 }} crossOrigin="anonymous" />
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(251,248,241,0.72)', zIndex: 1 }} />
         </>
       )}
@@ -216,7 +218,7 @@ function StoryLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, i
 
       {/* Product image — full-width top block for left/right modes */}
       {showTopBlock && (
-        <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '680px', marginBottom: '60px', overflow: 'hidden', borderRadius: '4px', boxShadow: '0 8px 48px rgba(45,36,24,0.18)', flexShrink: 0 }}>
+        <div style={{ position: 'relative', zIndex: 10, width: '100%', height: '680px', marginBottom: '60px', overflow: 'hidden', borderRadius: '4px', boxShadow: '0 8px 48px rgba(45,36,24,0.18)', flexShrink: 0, opacity: imageOpacity / 100 }}>
           <img src={productImage!} alt="Product" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} crossOrigin="anonymous" />
         </div>
       )}
@@ -247,7 +249,7 @@ function StoryLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, i
   );
 }
 
-function LandscapeLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, imagePosition, presetId }: CanvasContentProps) {
+function LandscapeLayout({ canvasHeadline, canvasSupport, canvasCta, productImage, imagePosition, imageOpacity, presetId }: CanvasContentProps) {
   const hasImage = !!productImage;
   const isBg = hasImage && imagePosition === "background";
   const isLeft = hasImage && imagePosition === "left";
@@ -260,7 +262,7 @@ function LandscapeLayout({ canvasHeadline, canvasSupport, canvasCta, productImag
       {/* Background image mode */}
       {isBg && (
         <>
-          <img src={productImage!} alt="Product" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 0 }} crossOrigin="anonymous" />
+          <img src={productImage!} alt="Product" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 0, opacity: imageOpacity / 100 }} crossOrigin="anonymous" />
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(251,248,241,0.72)', zIndex: 1 }} />
         </>
       )}
@@ -302,7 +304,7 @@ function LandscapeLayout({ canvasHeadline, canvasSupport, canvasCta, productImag
 
         {/* Side image */}
         {hasSideImage && (
-          <div style={{ width: '380px', height: '310px', flexShrink: 0, overflow: 'hidden', borderRadius: '4px', boxShadow: '0 8px 48px rgba(45,36,24,0.18)' }}>
+          <div style={{ width: '380px', height: '310px', flexShrink: 0, overflow: 'hidden', borderRadius: '4px', boxShadow: '0 8px 48px rgba(45,36,24,0.18)', opacity: imageOpacity / 100 }}>
             <img src={productImage!} alt="Product" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} crossOrigin="anonymous" />
           </div>
         )}
@@ -332,6 +334,7 @@ function Generator() {
   const [canvasCta, setCanvasCta] = useState(PRESETS[0].cta);
   const [productImage, setProductImage] = useState<string | null>(null);
   const [imagePosition, setImagePosition] = useState<ImagePosition>("right");
+  const [imageOpacity, setImageOpacity] = useState(100);
   const captureRef = useRef<HTMLDivElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -399,6 +402,7 @@ function Generator() {
     canvasCta,
     productImage,
     imagePosition,
+    imageOpacity,
     presetId: selectedPreset.id,
   };
 
@@ -589,6 +593,24 @@ function Generator() {
                       </button>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {/* Opacity control — shown only when an image is selected */}
+              {productImage && (
+                <div className="flex flex-col gap-2">
+                  <div className="flex justify-between items-center">
+                    <label className="text-xs uppercase tracking-wider text-[#C9A96E]/70">Opacity</label>
+                    <span className="text-xs text-[#E5E0D8]/60">{imageOpacity}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={imageOpacity}
+                    onChange={(e) => setImageOpacity(Number(e.target.value))}
+                    className="w-full accent-[#C9A96E] cursor-pointer"
+                  />
                 </div>
               )}
             </div>
