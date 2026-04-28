@@ -21,23 +21,54 @@ const Reveal = ({ children, delay = 0 }: { children: React.ReactNode, delay?: nu
   </motion.div>
 );
 
+const PRODUCTS = [
+  {
+    name: "Calm Focus",
+    badge: "Daytime Performance",
+    img: "/products/calm-focus.jpg",
+    desc: "Daily clarity without the usual edge. Built to support steady cognition, composure & cleaner focus under pressure.",
+    url: "https://www.cannonbalm.com.au/products/gs-calm-focus"
+  },
+  {
+    name: "High Gear",
+    badge: "Daytime Performance",
+    img: "/products/high-gear.jpg",
+    desc: "For demanding days, high complexity & sustained output. Built to support elevated mental & physical drive with more control than a typical energy formula.",
+    url: "https://www.cannonbalm.com.au/products/gs-high-gear"
+  },
+  {
+    name: "Sleep Easy",
+    badge: "Night Recovery",
+    img: "/products/sleep-easy.jpg",
+    desc: "Night-time recovery support for a system that's been under load. Built to support calmer evenings, deeper sleep & better next-day recovery.",
+    url: "https://www.cannonbalm.com.au/products/gs-sleep-easy"
+  }
+];
+
 export default function Home() {
   const scrollToForm = () => {
     document.getElementById("contact_form")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const [lightbox, setLightbox] = useState<{ src: string; name: string } | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const lightboxPrev = () => setLightboxIndex(i => i === null ? null : (i - 1 + PRODUCTS.length) % PRODUCTS.length);
+  const lightboxNext = () => setLightboxIndex(i => i === null ? null : (i + 1) % PRODUCTS.length);
 
   useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLightbox(null); };
+    if (lightboxIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowLeft") { e.preventDefault(); lightboxPrev(); }
+      if (e.key === "ArrowRight") { e.preventDefault(); lightboxNext(); }
+    };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [lightbox]);
+  }, [lightboxIndex]);
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-primary selection:text-black">
@@ -326,36 +357,14 @@ export default function Home() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            {
-              name: "Calm Focus",
-              badge: "Daytime Performance",
-              img: "/products/calm-focus.jpg",
-              desc: "Daily clarity without the usual edge. Built to support steady cognition, composure & cleaner focus under pressure.",
-              url: "https://www.cannonbalm.com.au/products/gs-calm-focus"
-            },
-            {
-              name: "High Gear",
-              badge: "Daytime Performance",
-              img: "/products/high-gear.jpg",
-              desc: "For demanding days, high complexity & sustained output. Built to support elevated mental & physical drive with more control than a typical energy formula.",
-              url: "https://www.cannonbalm.com.au/products/gs-high-gear"
-            },
-            {
-              name: "Sleep Easy",
-              badge: "Night Recovery",
-              img: "/products/sleep-easy.jpg",
-              desc: "Night-time recovery support for a system that's been under load. Built to support calmer evenings, deeper sleep & better next-day recovery.",
-              url: "https://www.cannonbalm.com.au/products/gs-sleep-easy"
-            }
-          ].map((product, i) => (
+          {PRODUCTS.map((product, i) => (
             <Reveal key={product.name} delay={i * 0.2}>
               <div className="bg-[#111111] border border-primary/20 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500">
                 <button
                   type="button"
                   aria-label={`View ${product.name} image`}
                   className="relative aspect-square w-full flex items-center justify-center bg-black/50 border-b border-primary/10 overflow-hidden cursor-zoom-in focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                  onClick={() => setLightbox({ src: product.img, name: product.name })}
+                  onClick={() => setLightboxIndex(i)}
                 >
                   <div className="absolute top-4 left-4 border border-primary/30 px-2 py-1 bg-black/80 backdrop-blur z-10">
                     <span className="font-sans text-[10px] tracking-widest text-primary uppercase">
@@ -817,50 +826,80 @@ export default function Home() {
 
       {/* Lightbox */}
       <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            key="lightbox"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 backdrop-blur-sm p-4 md:p-10"
-            onClick={() => setLightbox(null)}
-          >
+        {lightboxIndex !== null && (() => {
+          const product = PRODUCTS[lightboxIndex];
+          return (
             <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative max-w-lg w-full border border-primary/30 bg-[#0d0d0d] shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+              key="lightbox"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 backdrop-blur-sm p-4 md:p-10"
+              onClick={() => setLightboxIndex(null)}
             >
-              {/* Header */}
-              <div className="flex items-center justify-between px-5 py-3 border-b border-primary/20">
-                <span className="font-serif text-primary text-base tracking-wide">{lightbox.name}</span>
-                <button
-                  onClick={() => setLightbox(null)}
-                  className="text-white/40 hover:text-primary transition-colors text-xl leading-none"
-                  aria-label="Close"
-                >
-                  ✕
-                </button>
-              </div>
-              {/* Image */}
-              <div className="bg-black flex items-center justify-center">
-                <img
-                  src={lightbox.src}
-                  alt={lightbox.name}
-                  className="w-full max-h-[75vh] object-contain"
-                />
-              </div>
-              {/* Footer hint */}
-              <p className="text-center text-[10px] tracking-widest text-white/25 uppercase py-3 border-t border-primary/10">
-                Click outside or press Esc to close
-              </p>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="relative max-w-lg w-full border border-primary/30 bg-[#0d0d0d] shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between px-5 py-3 border-b border-primary/20">
+                  <span className="font-serif text-primary text-base tracking-wide">{product.name}</span>
+                  <button
+                    onClick={() => setLightboxIndex(null)}
+                    className="text-white/40 hover:text-primary transition-colors text-xl leading-none"
+                    aria-label="Close"
+                  >
+                    ✕
+                  </button>
+                </div>
+                {/* Image with prev/next arrows */}
+                <div className="relative bg-black flex items-center justify-center">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={lightboxIndex}
+                      src={product.img}
+                      alt={product.name}
+                      className="w-full max-h-[75vh] object-contain"
+                      initial={{ opacity: 0, x: 30 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -30 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                  </AnimatePresence>
+                  {/* Prev arrow */}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); lightboxPrev(); }}
+                    aria-label="Previous product"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 border border-primary/30 hover:border-primary hover:bg-black/80 text-primary/60 hover:text-primary transition-all p-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                  </button>
+                  {/* Next arrow */}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); lightboxNext(); }}
+                    aria-label="Next product"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 border border-primary/30 hover:border-primary hover:bg-black/80 text-primary/60 hover:text-primary transition-all p-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                </div>
+                {/* Footer hint */}
+                <p className="text-center text-[10px] tracking-widest text-white/25 uppercase py-3 border-t border-primary/10">
+                  ← → to browse · Esc to close
+                </p>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
+          );
+        })()}
       </AnimatePresence>
     </div>
   );
