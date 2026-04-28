@@ -176,8 +176,14 @@ export default function Home() {
           </div>
         </Reveal>
 
+        <Reveal delay={0.2}>
+          <p className="font-serif text-xl text-primary leading-relaxed text-center mb-12">
+            The issue isn't laziness. It's not a lack of discipline. And it's not because you're getting older.
+          </p>
+        </Reveal>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 relative">
-          <Reveal delay={0.2}>
+          <Reveal delay={0.3}>
             <div className="space-y-6">
               <p className="font-sans text-lg text-white">Over time, pressure starts to show up:</p>
               <ul className="space-y-4 font-sans text-secondary-foreground">
@@ -207,9 +213,6 @@ export default function Home() {
 
           <Reveal delay={0.4}>
             <div className="space-y-6">
-              <p className="font-serif text-xl text-primary leading-relaxed">
-                The issue isn't laziness. It's not a lack of discipline. And it's not because you're getting older.
-              </p>
               <p className="font-sans text-lg text-white">It's a system under constant load:</p>
               <ul className="space-y-4 font-sans text-secondary-foreground">
                 <li className="flex items-start">
