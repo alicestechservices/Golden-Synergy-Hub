@@ -848,7 +848,10 @@ export default function Home() {
               >
                 {/* Header */}
                 <div className="flex items-center justify-between px-5 py-3 border-b border-primary/20">
-                  <span className="font-serif text-primary text-base tracking-wide">{product.name}</span>
+                  <div>
+                    <span className="font-serif text-primary text-base tracking-wide">{product.name}</span>
+                    <span className="block font-sans text-[10px] tracking-widest text-white/40 uppercase mt-0.5">{product.badge}</span>
+                  </div>
                   <button
                     onClick={() => setLightboxIndex(null)}
                     className="text-white/40 hover:text-primary transition-colors text-xl leading-none"
@@ -892,10 +895,22 @@ export default function Home() {
                     </svg>
                   </button>
                 </div>
-                {/* Footer hint */}
-                <p className="text-center text-[10px] tracking-widest text-white/25 uppercase py-3 border-t border-primary/10">
-                  ← → to browse · Esc to close
-                </p>
+                {/* Footer: dot indicators + hint */}
+                <div className="flex flex-col items-center gap-2 py-3 border-t border-primary/10">
+                  <div className="flex items-center gap-2.5">
+                    {PRODUCTS.map((p, idx) => (
+                      <button
+                        key={idx}
+                        onClick={(e) => { e.stopPropagation(); setLightboxIndex(idx); }}
+                        aria-label={`View ${p.name}`}
+                        className={`rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary ${idx === lightboxIndex ? "w-2.5 h-2.5 bg-primary" : "w-2 h-2 bg-white/20 hover:bg-white/40"}`}
+                      />
+                    ))}
+                  </div>
+                  <p className="text-center text-[10px] tracking-widest text-white/25 uppercase">
+                    ← → to browse · Esc to close
+                  </p>
+                </div>
               </motion.div>
             </motion.div>
           );
