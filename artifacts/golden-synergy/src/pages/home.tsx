@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -24,6 +24,19 @@ export default function Home() {
   const scrollToForm = () => {
     document.getElementById("contact_form")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const [lightbox, setLightbox] = useState<{ src: string; name: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLightbox(null); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [lightbox]);
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-primary selection:text-black">
@@ -327,11 +340,23 @@ export default function Home() {
           ].map((product, i) => (
             <Reveal key={product.name} delay={i * 0.2}>
               <div className="bg-[#111111] border border-primary/20 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500">
-                <div className="relative aspect-square flex items-center justify-center bg-black/50 border-b border-primary/10 overflow-hidden">
-                  <div className="absolute top-4 left-4 border border-primary/30 px-2 py-1 bg-black/80 backdrop-blur">
+                <div
+                  className="relative aspect-square flex items-center justify-center bg-black/50 border-b border-primary/10 overflow-hidden cursor-zoom-in"
+                  onClick={() => setLightbox({ src: product.img, name: product.name })}
+                >
+                  <div className="absolute top-4 left-4 border border-primary/30 px-2 py-1 bg-black/80 backdrop-blur z-10">
                     <span className="font-sans text-[10px] tracking-widest text-primary uppercase">
                       {product.badge}
                     </span>
+                  </div>
+                  <div className="absolute bottom-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="bg-black/70 border border-primary/30 backdrop-blur px-2 py-1 flex items-center gap-1.5">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                      </svg>
+                      <span className="font-sans text-[9px] tracking-widest text-primary uppercase">View</span>
+                    </div>
                   </div>
                   <img src={product.img} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out" style={{ imageRendering: "auto" }} />
                 </div>
@@ -776,6 +801,54 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            key="lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 backdrop-blur-sm p-4 md:p-10"
+            onClick={() => setLightbox(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="relative max-w-lg w-full border border-primary/30 bg-[#0d0d0d] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between px-5 py-3 border-b border-primary/20">
+                <span className="font-serif text-primary text-base tracking-wide">{lightbox.name}</span>
+                <button
+                  onClick={() => setLightbox(null)}
+                  className="text-white/40 hover:text-primary transition-colors text-xl leading-none"
+                  aria-label="Close"
+                >
+                  ✕
+                </button>
+              </div>
+              {/* Image */}
+              <div className="bg-black flex items-center justify-center">
+                <img
+                  src={lightbox.src}
+                  alt={lightbox.name}
+                  className="w-full max-h-[75vh] object-contain"
+                />
+              </div>
+              {/* Footer hint */}
+              <p className="text-center text-[10px] tracking-widest text-white/25 uppercase py-3 border-t border-primary/10">
+                Click outside or press Esc to close
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
