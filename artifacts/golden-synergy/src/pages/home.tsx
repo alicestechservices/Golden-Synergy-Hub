@@ -306,19 +306,19 @@ export default function Home() {
             {
               name: "Calm Focus",
               badge: "Daytime Performance",
-              img: "https://www.cannonbalm.com.au/cdn/shop/files/619F0991-C17B-43C7-92E9-E24FF0255543.jpg?width=1200&quality=90",
+              img: "/products/calm-focus.jpg",
               desc: "Daily clarity without the usual edge. Built to support steady cognition, composure & cleaner focus under pressure."
             },
             {
               name: "High Gear",
               badge: "Daytime Performance",
-              img: "https://www.cannonbalm.com.au/cdn/shop/files/9E7B0B34-0FA0-43CF-8962-2A885F753E09.jpg?width=1200&quality=90",
+              img: "/products/high-gear.jpg",
               desc: "For demanding days, high complexity & sustained output. Built to support elevated mental & physical drive with more control than a typical energy formula."
             },
             {
               name: "Sleep Easy",
               badge: "Night Recovery",
-              img: "https://www.cannonbalm.com.au/cdn/shop/files/7963D51A-F95D-4764-8747-3A59C6D5C5A7.jpg?width=1200&quality=90",
+              img: "/products/sleep-easy.jpg",
               desc: "Night-time recovery support for a system that's been under load. Built to support calmer evenings, deeper sleep & better next-day recovery."
             }
           ].map((product, i) => (
