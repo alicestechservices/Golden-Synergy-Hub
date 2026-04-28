@@ -323,19 +323,22 @@ export default function Home() {
               name: "Calm Focus",
               badge: "Daytime Performance",
               img: "/products/calm-focus.jpg",
-              desc: "Daily clarity without the usual edge. Built to support steady cognition, composure & cleaner focus under pressure."
+              desc: "Daily clarity without the usual edge. Built to support steady cognition, composure & cleaner focus under pressure.",
+              url: "https://www.cannonbalm.com.au/products/gs-calm-focus"
             },
             {
               name: "High Gear",
               badge: "Daytime Performance",
               img: "/products/high-gear.jpg",
-              desc: "For demanding days, high complexity & sustained output. Built to support elevated mental & physical drive with more control than a typical energy formula."
+              desc: "For demanding days, high complexity & sustained output. Built to support elevated mental & physical drive with more control than a typical energy formula.",
+              url: "https://www.cannonbalm.com.au/products/gs-high-gear"
             },
             {
               name: "Sleep Easy",
               badge: "Night Recovery",
               img: "/products/sleep-easy.jpg",
-              desc: "Night-time recovery support for a system that's been under load. Built to support calmer evenings, deeper sleep & better next-day recovery."
+              desc: "Night-time recovery support for a system that's been under load. Built to support calmer evenings, deeper sleep & better next-day recovery.",
+              url: "https://www.cannonbalm.com.au/products/gs-sleep-easy"
             }
           ].map((product, i) => (
             <Reveal key={product.name} delay={i * 0.2}>
@@ -362,12 +365,12 @@ export default function Home() {
                   </div>
                   <img src={product.img} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out" style={{ imageRendering: "auto" }} />
                 </button>
-                <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="font-serif text-2xl text-primary mb-4">{product.name}</h3>
+                <a href={product.url} target="_blank" rel="noopener noreferrer" className="p-8 flex flex-col flex-grow group/link">
+                  <h3 className="font-serif text-2xl text-primary mb-4 group-hover/link:underline">{product.name}</h3>
                   <p className="font-sans text-secondary-foreground leading-relaxed flex-grow text-sm">
                     {product.desc}
                   </p>
-                </div>
+                </a>
               </div>
             </Reveal>
           ))}
