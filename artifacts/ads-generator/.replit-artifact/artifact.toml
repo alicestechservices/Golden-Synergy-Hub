@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/ads-generator/"
+title = "Social Visual Generator"
+version = "1.0.0"
+id = "artifacts/ads-generator"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/ads-generator/" ]
+localPort = 23223
+
+[services.development]
+run = "pnpm --filter @workspace/ads-generator run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ads-generator", "run", "build" ]
+publicDir = "artifacts/ads-generator/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23223"
+BASE_PATH = "/ads-generator/"
