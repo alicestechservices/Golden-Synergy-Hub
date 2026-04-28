@@ -940,6 +940,12 @@ export default function Home() {
                   <p className="text-center text-[10px] tracking-widest text-white/25 uppercase">
                     ← → to browse · swipe ↓ to close · Esc
                   </p>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); setTimeout(scrollToForm, 0); }}
+                    className="mt-1 px-4 py-1.5 text-xs tracking-widest uppercase border border-primary/60 hover:border-primary text-primary/80 hover:text-primary hover:bg-primary/5 transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  >
+                    Request Founding Access →
+                  </button>
                 </div>
               </motion.div>
             </motion.div>
