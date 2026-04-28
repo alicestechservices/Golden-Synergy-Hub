@@ -106,13 +106,20 @@ export default function Home() {
               By CannonBalm Australia
             </span>
           </div>
-          <Button 
-            onClick={scrollToForm}
-            variant="outline" 
-            className="bg-transparent border-primary text-primary hover:bg-primary/10 uppercase tracking-widest text-xs h-9 px-4 rounded-none"
-          >
-            Founding Access
-          </Button>
+          <div className="flex items-center gap-3">
+            <Link href="/process" className="md:hidden">
+              <span className="font-sans text-xs tracking-[0.2em] text-primary uppercase hover:text-primary/70 transition-colors cursor-pointer">
+                Our Process
+              </span>
+            </Link>
+            <Button 
+              onClick={scrollToForm}
+              variant="outline" 
+              className="bg-transparent border-primary text-primary hover:bg-primary/10 uppercase tracking-widest text-xs h-9 px-4 rounded-none"
+            >
+              Founding Access
+            </Button>
+          </div>
         </div>
       </nav>
 
@@ -931,7 +938,7 @@ export default function Home() {
                     ))}
                   </div>
                   <p className="text-center text-[10px] tracking-widest text-white/25 uppercase">
-                    ← → to browse · swipe to browse · Esc to close
+                    ← → to browse · swipe ↓ to close · Esc
                   </p>
                 </div>
               </motion.div>
