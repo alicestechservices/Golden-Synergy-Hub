@@ -340,8 +340,10 @@ export default function Home() {
           ].map((product, i) => (
             <Reveal key={product.name} delay={i * 0.2}>
               <div className="bg-[#111111] border border-primary/20 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500">
-                <div
-                  className="relative aspect-square flex items-center justify-center bg-black/50 border-b border-primary/10 overflow-hidden cursor-zoom-in"
+                <button
+                  type="button"
+                  aria-label={`View ${product.name} image`}
+                  className="relative aspect-square w-full flex items-center justify-center bg-black/50 border-b border-primary/10 overflow-hidden cursor-zoom-in focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                   onClick={() => setLightbox({ src: product.img, name: product.name })}
                 >
                   <div className="absolute top-4 left-4 border border-primary/30 px-2 py-1 bg-black/80 backdrop-blur z-10">
@@ -359,7 +361,7 @@ export default function Home() {
                     </div>
                   </div>
                   <img src={product.img} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out" style={{ imageRendering: "auto" }} />
-                </div>
+                </button>
                 <div className="p-8 flex flex-col flex-grow">
                   <h3 className="font-serif text-2xl text-primary mb-4">{product.name}</h3>
                   <p className="font-sans text-secondary-foreground leading-relaxed flex-grow text-sm">
