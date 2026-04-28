@@ -26,7 +26,7 @@ export async function sendApprovalEmail(params: ApprovalEmailParams): Promise<vo
   const adminEmail = process.env.ADMIN_EMAIL ?? "help@alicestechservices.com";
 
   const { error } = await resend.emails.send({
-    from: "Golden Synergy <onboarding@resend.dev>",
+    from: "Golden Synergy <rohan@golden-synergy.com.au>",
     to: adminEmail,
     subject: `[Approval Sent] ${firstName} ${lastName} — Golden Synergy`,
     html: `<!DOCTYPE html>
