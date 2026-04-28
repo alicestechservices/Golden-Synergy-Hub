@@ -62,6 +62,15 @@ export interface SubmitApplicationBody {
   desiredChange: string;
 }
 
+export type ApplicationStatus =
+  (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
+
+export const ApplicationStatus = {
+  pending: "pending",
+  approved: "approved",
+  rejected: "rejected",
+} as const;
+
 export interface Application {
   id: number;
   firstName: string;
@@ -90,5 +99,19 @@ export interface Application {
   isPregnantOrBreastfeeding: boolean;
   canDoCheckIns: boolean;
   desiredChange: string;
+  status: ApplicationStatus;
   submittedAt: string;
+}
+
+export type UpdateApplicationStatusBodyStatus =
+  (typeof UpdateApplicationStatusBodyStatus)[keyof typeof UpdateApplicationStatusBodyStatus];
+
+export const UpdateApplicationStatusBodyStatus = {
+  pending: "pending",
+  approved: "approved",
+  rejected: "rejected",
+} as const;
+
+export interface UpdateApplicationStatusBody {
+  status: UpdateApplicationStatusBodyStatus;
 }

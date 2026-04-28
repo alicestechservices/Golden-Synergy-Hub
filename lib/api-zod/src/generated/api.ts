@@ -16,6 +16,47 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
+ * @summary Update application status
+ */
+export const UpdateApplicationStatusParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateApplicationStatusBody = zod.object({
+  status: zod.enum(["pending", "approved", "rejected"]),
+});
+
+export const UpdateApplicationStatusResponse = zod.object({
+  id: zod.number(),
+  firstName: zod.string(),
+  lastName: zod.string(),
+  email: zod.string(),
+  mobile: zod.string(),
+  country: zod.string(),
+  roleDescription: zod.string(),
+  wantHelpWith: zod.array(zod.string()),
+  stressScore: zod.number(),
+  focusScore: zod.number(),
+  memoryScore: zod.number(),
+  mentalFatigueScore: zod.number(),
+  sleepScore: zod.number(),
+  pathwayInterest: zod.array(zod.string()),
+  pathwayFitReason: zod.string(),
+  continuationLikelihood: zod.string(),
+  motivationType: zod.string(),
+  monthlySpend: zod.string(),
+  takesPrescriptionMeds: zod.boolean(),
+  prescriptionMedsList: zod.string().nullish(),
+  hasHealthConditions: zod.boolean(),
+  healthConditionsDetails: zod.string().nullish(),
+  isPregnantOrBreastfeeding: zod.boolean(),
+  canDoCheckIns: zod.boolean(),
+  desiredChange: zod.string(),
+  status: zod.enum(["pending", "approved", "rejected"]),
+  submittedAt: zod.coerce.date(),
+});
+
+/**
  * @summary Submit a founding member application
  */
 export const submitApplicationBodyStressScoreMin = 0;
@@ -104,6 +145,7 @@ export const ListApplicationsResponseItem = zod.object({
   isPregnantOrBreastfeeding: zod.boolean(),
   canDoCheckIns: zod.boolean(),
   desiredChange: zod.string(),
+  status: zod.enum(["pending", "approved", "rejected"]),
   submittedAt: zod.coerce.date(),
 });
 export const ListApplicationsResponse = zod.array(ListApplicationsResponseItem);

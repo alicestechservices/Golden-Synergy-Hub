@@ -21,6 +21,7 @@ import type {
   ErrorResponse,
   HealthStatus,
   SubmitApplicationBody,
+  UpdateApplicationStatusBody,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -107,6 +108,94 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary Update application status
+ */
+export const getUpdateApplicationStatusUrl = (id: number) => {
+  return `/api/applications/${id}/status`;
+};
+
+export const updateApplicationStatus = async (
+  id: number,
+  updateApplicationStatusBody: UpdateApplicationStatusBody,
+  options?: RequestInit,
+): Promise<Application> => {
+  return customFetch<Application>(getUpdateApplicationStatusUrl(id), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updateApplicationStatusBody),
+  });
+};
+
+export const getUpdateApplicationStatusMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateApplicationStatus>>,
+    TError,
+    { id: number; data: BodyType<UpdateApplicationStatusBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateApplicationStatus>>,
+  TError,
+  { id: number; data: BodyType<UpdateApplicationStatusBody> },
+  TContext
+> => {
+  const mutationKey = ["updateApplicationStatus"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateApplicationStatus>>,
+    { id: number; data: BodyType<UpdateApplicationStatusBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateApplicationStatus(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateApplicationStatusMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateApplicationStatus>>
+>;
+export type UpdateApplicationStatusMutationBody =
+  BodyType<UpdateApplicationStatusBody>;
+export type UpdateApplicationStatusMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Update application status
+ */
+export const useUpdateApplicationStatus = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateApplicationStatus>>,
+    TError,
+    { id: number; data: BodyType<UpdateApplicationStatusBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateApplicationStatus>>,
+  TError,
+  { id: number; data: BodyType<UpdateApplicationStatusBody> },
+  TContext
+> => {
+  return useMutation(getUpdateApplicationStatusMutationOptions(options));
+};
 
 /**
  * @summary Submit a founding member application

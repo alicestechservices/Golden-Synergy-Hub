@@ -1,7 +1,12 @@
 import { Router, type IRouter } from "express";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { db, applicationsTable } from "@workspace/db";
-import { SubmitApplicationBody, ListApplicationsResponse, ListApplicationsResponseItem } from "@workspace/api-zod";
+import {
+  SubmitApplicationBody,
+  ListApplicationsResponse,
+  ListApplicationsResponseItem,
+  UpdateApplicationStatusBody,
+} from "@workspace/api-zod";
 
 const router: IRouter = Router();
 
@@ -57,6 +62,34 @@ router.post("/applications", async (req, res): Promise<void> => {
   req.log.info({ id: application.id, email: application.email }, "Application submitted");
 
   res.status(201).json(ListApplicationsResponseItem.parse(application));
+});
+
+router.patch("/applications/:id/status", async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id, 10);
+  if (isNaN(id)) {
+    res.status(400).json({ error: "Invalid application id" });
+    return;
+  }
+
+  const parsed = UpdateApplicationStatusBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+
+  const [updated] = await db
+    .update(applicationsTable)
+    .set({ status: parsed.data.status })
+    .where(eq(applicationsTable.id, id))
+    .returning();
+
+  if (!updated) {
+    res.status(404).json({ error: "Application not found" });
+    return;
+  }
+
+  req.log.info({ id: updated.id, status: updated.status }, "Application status updated");
+  res.json(ListApplicationsResponseItem.parse(updated));
 });
 
 export default router;

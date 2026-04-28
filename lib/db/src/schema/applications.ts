@@ -28,6 +28,7 @@ export const applicationsTable = pgTable("applications", {
   isPregnantOrBreastfeeding: boolean("is_pregnant_or_breastfeeding").notNull(),
   canDoCheckIns: boolean("can_do_check_ins").notNull(),
   desiredChange: text("desired_change").notNull(),
+  status: text("status", { enum: ["pending", "approved", "rejected"] }).notNull().default("pending"),
   submittedAt: timestamp("submitted_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
