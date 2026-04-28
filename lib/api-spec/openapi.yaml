@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: applications
+    description: Founding member applications
 paths:
   /healthz:
     get:
@@ -24,6 +26,45 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /applications:
+    post:
+      operationId: submitApplication
+      tags: [applications]
+      summary: Submit a founding member application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitApplicationBody"
+      responses:
+        "201":
+          description: Application submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listApplications
+      tags: [applications]
+      summary: List all submitted applications
+      responses:
+        "200":
+          description: List of applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +75,185 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SubmitApplicationBody:
+      type: object
+      required:
+        - firstName
+        - lastName
+        - email
+        - mobile
+        - country
+        - roleDescription
+        - wantHelpWith
+        - stressScore
+        - focusScore
+        - memoryScore
+        - mentalFatigueScore
+        - sleepScore
+        - pathwayInterest
+        - pathwayFitReason
+        - continuationLikelihood
+        - motivationType
+        - monthlySpend
+        - takesPrescriptionMeds
+        - hasHealthConditions
+        - isPregnantOrBreastfeeding
+        - canDoCheckIns
+        - desiredChange
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        mobile:
+          type: string
+        country:
+          type: string
+        roleDescription:
+          type: string
+        wantHelpWith:
+          type: array
+          items:
+            type: string
+        stressScore:
+          type: integer
+          minimum: 0
+          maximum: 10
+        focusScore:
+          type: integer
+          minimum: 0
+          maximum: 10
+        memoryScore:
+          type: integer
+          minimum: 0
+          maximum: 10
+        mentalFatigueScore:
+          type: integer
+          minimum: 0
+          maximum: 10
+        sleepScore:
+          type: integer
+          minimum: 0
+          maximum: 10
+        pathwayInterest:
+          type: array
+          items:
+            type: string
+        pathwayFitReason:
+          type: string
+        continuationLikelihood:
+          type: string
+        motivationType:
+          type: string
+        monthlySpend:
+          type: string
+        takesPrescriptionMeds:
+          type: boolean
+        prescriptionMedsList:
+          type: ["string", "null"]
+        hasHealthConditions:
+          type: boolean
+        healthConditionsDetails:
+          type: ["string", "null"]
+        isPregnantOrBreastfeeding:
+          type: boolean
+        canDoCheckIns:
+          type: boolean
+        desiredChange:
+          type: string
+
+    Application:
+      type: object
+      required:
+        - id
+        - firstName
+        - lastName
+        - email
+        - mobile
+        - country
+        - roleDescription
+        - wantHelpWith
+        - stressScore
+        - focusScore
+        - memoryScore
+        - mentalFatigueScore
+        - sleepScore
+        - pathwayInterest
+        - pathwayFitReason
+        - continuationLikelihood
+        - motivationType
+        - monthlySpend
+        - takesPrescriptionMeds
+        - hasHealthConditions
+        - isPregnantOrBreastfeeding
+        - canDoCheckIns
+        - desiredChange
+        - submittedAt
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        mobile:
+          type: string
+        country:
+          type: string
+        roleDescription:
+          type: string
+        wantHelpWith:
+          type: array
+          items:
+            type: string
+        stressScore:
+          type: integer
+        focusScore:
+          type: integer
+        memoryScore:
+          type: integer
+        mentalFatigueScore:
+          type: integer
+        sleepScore:
+          type: integer
+        pathwayInterest:
+          type: array
+          items:
+            type: string
+        pathwayFitReason:
+          type: string
+        continuationLikelihood:
+          type: string
+        motivationType:
+          type: string
+        monthlySpend:
+          type: string
+        takesPrescriptionMeds:
+          type: boolean
+        prescriptionMedsList:
+          type: ["string", "null"]
+        hasHealthConditions:
+          type: boolean
+        healthConditionsDetails:
+          type: ["string", "null"]
+        isPregnantOrBreastfeeding:
+          type: boolean
+        canDoCheckIns:
+          type: boolean
+        desiredChange:
+          type: string
+        submittedAt:
+          type: string
+          format: date-time

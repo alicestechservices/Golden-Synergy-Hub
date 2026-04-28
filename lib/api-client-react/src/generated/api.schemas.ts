@@ -8,3 +8,87 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface SubmitApplicationBody {
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  country: string;
+  roleDescription: string;
+  wantHelpWith: string[];
+  /**
+   * @minimum 0
+   * @maximum 10
+   */
+  stressScore: number;
+  /**
+   * @minimum 0
+   * @maximum 10
+   */
+  focusScore: number;
+  /**
+   * @minimum 0
+   * @maximum 10
+   */
+  memoryScore: number;
+  /**
+   * @minimum 0
+   * @maximum 10
+   */
+  mentalFatigueScore: number;
+  /**
+   * @minimum 0
+   * @maximum 10
+   */
+  sleepScore: number;
+  pathwayInterest: string[];
+  pathwayFitReason: string;
+  continuationLikelihood: string;
+  motivationType: string;
+  monthlySpend: string;
+  takesPrescriptionMeds: boolean;
+  /** @nullable */
+  prescriptionMedsList?: string | null;
+  hasHealthConditions: boolean;
+  /** @nullable */
+  healthConditionsDetails?: string | null;
+  isPregnantOrBreastfeeding: boolean;
+  canDoCheckIns: boolean;
+  desiredChange: string;
+}
+
+export interface Application {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobile: string;
+  country: string;
+  roleDescription: string;
+  wantHelpWith: string[];
+  stressScore: number;
+  focusScore: number;
+  memoryScore: number;
+  mentalFatigueScore: number;
+  sleepScore: number;
+  pathwayInterest: string[];
+  pathwayFitReason: string;
+  continuationLikelihood: string;
+  motivationType: string;
+  monthlySpend: string;
+  takesPrescriptionMeds: boolean;
+  /** @nullable */
+  prescriptionMedsList?: string | null;
+  hasHealthConditions: boolean;
+  /** @nullable */
+  healthConditionsDetails?: string | null;
+  isPregnantOrBreastfeeding: boolean;
+  canDoCheckIns: boolean;
+  desiredChange: string;
+  submittedAt: string;
+}

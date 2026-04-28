@@ -1,0 +1,62 @@
+import { Router, type IRouter } from "express";
+import { desc } from "drizzle-orm";
+import { db, applicationsTable } from "@workspace/db";
+import { SubmitApplicationBody, ListApplicationsResponse, ListApplicationsResponseItem } from "@workspace/api-zod";
+
+const router: IRouter = Router();
+
+router.get("/applications", async (req, res): Promise<void> => {
+  const applications = await db
+    .select()
+    .from(applicationsTable)
+    .orderBy(desc(applicationsTable.submittedAt));
+
+  res.json(ListApplicationsResponse.parse(applications));
+});
+
+router.post("/applications", async (req, res): Promise<void> => {
+  const parsed = SubmitApplicationBody.safeParse(req.body);
+  if (!parsed.success) {
+    req.log.warn({ errors: parsed.error.message }, "Invalid application body");
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+
+  const data = parsed.data;
+
+  const [application] = await db
+    .insert(applicationsTable)
+    .values({
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: data.email,
+      mobile: data.mobile,
+      country: data.country,
+      roleDescription: data.roleDescription,
+      wantHelpWith: data.wantHelpWith,
+      stressScore: data.stressScore,
+      focusScore: data.focusScore,
+      memoryScore: data.memoryScore,
+      mentalFatigueScore: data.mentalFatigueScore,
+      sleepScore: data.sleepScore,
+      pathwayInterest: data.pathwayInterest,
+      pathwayFitReason: data.pathwayFitReason,
+      continuationLikelihood: data.continuationLikelihood,
+      motivationType: data.motivationType,
+      monthlySpend: data.monthlySpend,
+      takesPrescriptionMeds: data.takesPrescriptionMeds,
+      prescriptionMedsList: data.prescriptionMedsList ?? null,
+      hasHealthConditions: data.hasHealthConditions,
+      healthConditionsDetails: data.healthConditionsDetails ?? null,
+      isPregnantOrBreastfeeding: data.isPregnantOrBreastfeeding,
+      canDoCheckIns: data.canDoCheckIns,
+      desiredChange: data.desiredChange,
+    })
+    .returning();
+
+  req.log.info({ id: application.id, email: application.email }, "Application submitted");
+
+  res.status(201).json(ListApplicationsResponseItem.parse(application));
+});
+
+export default router;

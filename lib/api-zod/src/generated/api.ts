@@ -14,3 +14,96 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Submit a founding member application
+ */
+export const submitApplicationBodyStressScoreMin = 0;
+export const submitApplicationBodyStressScoreMax = 10;
+
+export const submitApplicationBodyFocusScoreMin = 0;
+export const submitApplicationBodyFocusScoreMax = 10;
+
+export const submitApplicationBodyMemoryScoreMin = 0;
+export const submitApplicationBodyMemoryScoreMax = 10;
+
+export const submitApplicationBodyMentalFatigueScoreMin = 0;
+export const submitApplicationBodyMentalFatigueScoreMax = 10;
+
+export const submitApplicationBodySleepScoreMin = 0;
+export const submitApplicationBodySleepScoreMax = 10;
+
+export const SubmitApplicationBody = zod.object({
+  firstName: zod.string(),
+  lastName: zod.string(),
+  email: zod.string(),
+  mobile: zod.string(),
+  country: zod.string(),
+  roleDescription: zod.string(),
+  wantHelpWith: zod.array(zod.string()),
+  stressScore: zod
+    .number()
+    .min(submitApplicationBodyStressScoreMin)
+    .max(submitApplicationBodyStressScoreMax),
+  focusScore: zod
+    .number()
+    .min(submitApplicationBodyFocusScoreMin)
+    .max(submitApplicationBodyFocusScoreMax),
+  memoryScore: zod
+    .number()
+    .min(submitApplicationBodyMemoryScoreMin)
+    .max(submitApplicationBodyMemoryScoreMax),
+  mentalFatigueScore: zod
+    .number()
+    .min(submitApplicationBodyMentalFatigueScoreMin)
+    .max(submitApplicationBodyMentalFatigueScoreMax),
+  sleepScore: zod
+    .number()
+    .min(submitApplicationBodySleepScoreMin)
+    .max(submitApplicationBodySleepScoreMax),
+  pathwayInterest: zod.array(zod.string()),
+  pathwayFitReason: zod.string(),
+  continuationLikelihood: zod.string(),
+  motivationType: zod.string(),
+  monthlySpend: zod.string(),
+  takesPrescriptionMeds: zod.boolean(),
+  prescriptionMedsList: zod.string().nullish(),
+  hasHealthConditions: zod.boolean(),
+  healthConditionsDetails: zod.string().nullish(),
+  isPregnantOrBreastfeeding: zod.boolean(),
+  canDoCheckIns: zod.boolean(),
+  desiredChange: zod.string(),
+});
+
+/**
+ * @summary List all submitted applications
+ */
+export const ListApplicationsResponseItem = zod.object({
+  id: zod.number(),
+  firstName: zod.string(),
+  lastName: zod.string(),
+  email: zod.string(),
+  mobile: zod.string(),
+  country: zod.string(),
+  roleDescription: zod.string(),
+  wantHelpWith: zod.array(zod.string()),
+  stressScore: zod.number(),
+  focusScore: zod.number(),
+  memoryScore: zod.number(),
+  mentalFatigueScore: zod.number(),
+  sleepScore: zod.number(),
+  pathwayInterest: zod.array(zod.string()),
+  pathwayFitReason: zod.string(),
+  continuationLikelihood: zod.string(),
+  motivationType: zod.string(),
+  monthlySpend: zod.string(),
+  takesPrescriptionMeds: zod.boolean(),
+  prescriptionMedsList: zod.string().nullish(),
+  hasHealthConditions: zod.boolean(),
+  healthConditionsDetails: zod.string().nullish(),
+  isPregnantOrBreastfeeding: zod.boolean(),
+  canDoCheckIns: zod.boolean(),
+  desiredChange: zod.string(),
+  submittedAt: zod.coerce.date(),
+});
+export const ListApplicationsResponse = zod.array(ListApplicationsResponseItem);

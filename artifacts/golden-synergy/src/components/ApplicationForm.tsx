@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useSubmitApplication } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -50,6 +51,7 @@ const formSchema = z.object({
 export function ApplicationForm() {
   const [step, setStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const submitMutation = useSubmitApplication();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -114,8 +116,41 @@ export function ApplicationForm() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    setIsSubmitted(true);
+    submitMutation.mutate(
+      {
+        data: {
+          firstName: values.firstName,
+          lastName: values.lastName,
+          email: values.email,
+          mobile: values.mobile,
+          country: values.country,
+          roleDescription: values.description,
+          wantHelpWith: values.goals,
+          stressScore: values.baselineStress,
+          focusScore: values.baselineFocus,
+          memoryScore: values.baselineMemory,
+          mentalFatigueScore: values.baselineFatigue,
+          sleepScore: values.baselineSleep,
+          pathwayInterest: values.pathways,
+          pathwayFitReason: values.pathwayReason ?? "",
+          continuationLikelihood: values.continuationLikelihood,
+          motivationType: values.applicantType,
+          monthlySpend: values.currentSpend,
+          takesPrescriptionMeds: values.medication === "yes",
+          prescriptionMedsList: values.medicationDetails || null,
+          hasHealthConditions: values.healthConditions === "yes",
+          healthConditionsDetails: values.healthConditionsDetails || null,
+          isPregnantOrBreastfeeding: values.pregnant === "yes",
+          canDoCheckIns: values.commitment === "yes",
+          desiredChange: values.biggestChange,
+        },
+      },
+      {
+        onSuccess: () => {
+          setIsSubmitted(true);
+        },
+      }
+    );
   }
 
   if (isSubmitted) {
@@ -731,11 +766,14 @@ export function ApplicationForm() {
                 Continue
               </Button>
             ) : (
-              <Button type="submit" className="bg-primary text-black hover:bg-primary/90 tracking-widest uppercase rounded-none px-8 font-bold">
-                Submit Application
+              <Button type="submit" disabled={submitMutation.isPending} className="bg-primary text-black hover:bg-primary/90 tracking-widest uppercase rounded-none px-8 font-bold disabled:opacity-60">
+                {submitMutation.isPending ? "Submitting..." : "Submit Application"}
               </Button>
             )}
           </div>
+          {submitMutation.isError && (
+            <p className="text-red-400 text-sm text-center mt-2">Something went wrong. Please try again.</p>
+          )}
         </form>
       </Form>
     </div>
