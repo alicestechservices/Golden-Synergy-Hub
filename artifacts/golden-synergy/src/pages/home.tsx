@@ -47,7 +47,7 @@ export default function Home() {
       </nav>
 
       {/* SECTION 1: Hero */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-32 px-4 md:px-8 max-w-7xl mx-auto">
+      <section className="pt-24 pb-12 md:pt-28 md:pb-16 px-4 md:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
@@ -163,7 +163,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 4: The Real Problem */}
-      <section className="py-24 md:py-32 px-4 md:px-8 max-w-5xl mx-auto">
+      <section className="py-14 md:py-20 px-4 md:px-8 max-w-5xl mx-auto">
         <Reveal>
           <div className="text-center mb-16">
             <span className="font-sans text-xs tracking-[0.2em] text-primary uppercase mb-6 block">
@@ -247,7 +247,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 5: The Solution */}
-      <section className="py-24 md:py-32 bg-[#111111] px-4 md:px-8 text-center overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#111111] px-4 md:px-8 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto">
           <Reveal>
             <span className="font-sans text-xs tracking-[0.2em] text-primary uppercase mb-6 block">
@@ -288,7 +288,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 6: Choose Your Pathway */}
-      <section className="py-24 md:py-32 px-4 md:px-8 max-w-7xl mx-auto">
+      <section className="py-14 md:py-20 px-4 md:px-8 max-w-7xl mx-auto">
         <Reveal>
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="font-serif text-3xl md:text-5xl text-white mb-6 leading-tight">
@@ -362,7 +362,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 7: How It Works */}
-      <section className="py-24 md:py-32 bg-[#111111] px-4 md:px-8 border-y border-white/5">
+      <section className="py-14 md:py-20 bg-[#111111] px-4 md:px-8 border-y border-white/5">
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-3xl md:text-5xl text-white mb-16 text-center leading-tight">
@@ -418,7 +418,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 8: How to Use */}
-      <section className="py-24 px-4 md:px-8 max-w-3xl mx-auto text-center">
+      <section className="py-14 px-4 md:px-8 max-w-3xl mx-auto text-center">
         <Reveal>
           <h2 className="font-serif text-3xl md:text-5xl text-primary mb-8">Mix, stir & enjoy.</h2>
           <p className="font-sans text-lg text-white mb-6 leading-relaxed">
@@ -443,7 +443,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 9: Why Trust This */}
-      <section className="py-24 md:py-32 bg-[#0A0A0A] px-4 md:px-8 border-t border-white/10">
+      <section className="py-14 md:py-20 bg-[#0A0A0A] px-4 md:px-8 border-t border-white/10">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
             <h2 className="font-serif text-3xl md:text-5xl text-white mb-16 leading-tight">
@@ -472,7 +472,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 10: Formula Transparency */}
-      <section className="py-24 bg-[#111111] px-4 md:px-8 border-y border-primary/20 relative">
+      <section className="py-14 bg-[#111111] px-4 md:px-8 border-y border-primary/20 relative">
         {/* Subtle background glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
         
@@ -579,7 +579,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 11: Pricing */}
-      <section className="py-24 md:py-32 px-4 md:px-8 max-w-7xl mx-auto">
+      <section className="py-14 md:py-20 px-4 md:px-8 max-w-7xl mx-auto">
         <Reveal>
           <div className="text-center mb-16">
             <span className="font-sans text-xs tracking-[0.2em] text-primary uppercase mb-6 block">
@@ -623,7 +623,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 12: Founding Privileges */}
-      <section className="py-24 bg-[#111111] px-4 md:px-8 border-y border-white/10">
+      <section className="py-14 bg-[#111111] px-4 md:px-8 border-y border-white/10">
         <div className="max-w-4xl mx-auto">
           <Reveal>
             <h2 className="font-serif text-3xl md:text-4xl text-primary mb-12 text-center">Founding Members receive:</h2>
@@ -652,7 +652,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 13: What to Expect */}
-      <section className="py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
+      <section className="py-14 md:py-20 px-4 md:px-8 max-w-6xl mx-auto">
         <Reveal>
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-5xl text-white mb-6">
@@ -705,7 +705,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 14: Founder's Note */}
-      <section className="py-24 bg-[#0A0A0A] px-4 md:px-8 border-t border-white/10">
+      <section className="py-14 bg-[#0A0A0A] px-4 md:px-8 border-t border-white/10">
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <div className="text-center mb-8">
@@ -735,7 +735,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 15: Final CTA */}
-      <section className="py-32 px-4 md:px-8 text-center relative overflow-hidden bg-[#111111] border-y border-primary/20">
+      <section className="py-20 px-4 md:px-8 text-center relative overflow-hidden bg-[#111111] border-y border-primary/20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.1)_0%,transparent_70%)]"></div>
         <div className="max-w-2xl mx-auto relative z-10">
           <Reveal>
@@ -752,7 +752,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 16: Application Form */}
-      <section className="py-24 md:py-32 px-4 md:px-8 max-w-3xl mx-auto">
+      <section className="py-14 md:py-20 px-4 md:px-8 max-w-3xl mx-auto">
         <Reveal>
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">Apply for Access</h2>
