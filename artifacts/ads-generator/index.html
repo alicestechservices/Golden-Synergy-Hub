@@ -11,3 +11,450 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Synergy Social Visual Generator</title>
+
+  <style>
+    @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+
+    :root {
+      --bg: #f5f0e6;
+      --card: #fbf8f1;
+      --ink: #1f1d18;
+      --muted: #71695e;
+      --gold: #b88a3a;
+      --deep: #2d2418;
+      --line: rgba(45, 36, 24, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e8dfd0;
+      color: var(--ink);
+      font-family: "Satoshi", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .app {
+      width: min(1200px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .preview-wrap {
+      display: grid;
+      place-items: center;
+    }
+
+    #capture {
+      width: 1080px;
+      height: 1080px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(184, 138, 58, 0.13), transparent 34%),
+        linear-gradient(135deg, #fbf8f1 0%, #f2eadc 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 76px;
+      border: 1px solid rgba(45, 36, 24, 0.10);
+      transform-origin: top center;
+      box-shadow: 0 28px 80px rgba(45, 36, 24, 0.20);
+    }
+
+    .image-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--line);
+      padding: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: rgba(251, 248, 241, 0.44);
+    }
+
+    .image-inner::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(184, 138, 58, 0.18);
+      pointer-events: none;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--deep);
+    }
+
+    .tag {
+      font-size: 20px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      font-size: 24px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .headline {
+      font-size: 82px;
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .headline.small {
+      font-size: 72px;
+      line-height: 1.02;
+    }
+
+    .support {
+      margin-top: 34px;
+      font-size: 31px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+    }
+
+    .cta {
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--deep);
+      font-weight: 500;
+    }
+
+    .pathways {
+      font-size: 20px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    .orb {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      right: -120px;
+      bottom: -100px;
+      background: radial-gradient(circle, rgba(184, 138, 58, 0.24), rgba(184, 138, 58, 0.04) 58%, transparent 70%);
+    }
+
+    .controls {
+      background: #fbf8f1;
+      border: 1px solid rgba(45, 36, 24, 0.14);
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(45, 36, 24, 0.12);
+    }
+
+    .controls h1 {
+      font-size: 24px;
+      line-height: 1.1;
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .controls p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    select,
+    button {
+      width: 100%;
+      border: 1px solid rgba(45, 36, 24, 0.18);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font: inherit;
+      background: white;
+      color: var(--ink);
+    }
+
+    select {
+      margin-bottom: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--deep);
+      color: #fbf8f1;
+      font-weight: 700;
+      margin-top: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      border: 1px solid rgba(45, 36, 24, 0.18);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font: inherit;
+      margin-bottom: 12px;
+      color: var(--ink);
+      background: white;
+    }
+
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      #capture {
+        transform: scale(0.72);
+        margin-bottom: -300px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 18px;
+      }
+
+      #capture {
+        transform: scale(0.42);
+        margin-bottom: -610px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <section class="preview-wrap">
+      <div id="capture">
+        <div class="orb"></div>
+
+        <div class="image-inner">
+          <div class="brand-row">
+            <div class="brand">Golden Synergy</div>
+            <div class="tag">Built for brains under load.</div>
+          </div>
+
+          <div class="content">
+            <div class="eyebrow" id="eyebrow">Post 1</div>
+            <h2 class="headline" id="headline">High functioning does not always mean stable.</h2>
+            <div class="support" id="support">
+              You can look productive while the system underneath is being pushed harder.
+            </div>
+          </div>
+
+          <div class="footer">
+            <div class="cta" id="cta">
+              Founding access opening soon.<br />
+              Application required. No payment to apply.
+            </div>
+            <div class="pathways">
+              Calm Focus<br />
+              Sleep Easy<br />
+              High Gear
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <h1>Social Visual Generator</h1>
+      <p>
+        Choose a post visual, edit the text if needed, then download a 1080 × 1080 PNG.
+      </p>
+
+      <label for="postSelect">Visual</label>
+      <select id="postSelect">
+        <option value="0">Post 1: High functioning</option>
+        <option value="1">Post 2: The trap</option>
+        <option value="2">Post 3: Push harder</option>
+        <option value="3">Post 4: Not a stimulant</option>
+        <option value="4">Post 5: Better-supported system</option>
+      </select>
+
+      <label for="headlineInput">Headline</label>
+      <textarea id="headlineInput"></textarea>
+
+      <label for="supportInput">Support copy</label>
+      <textarea id="supportInput"></textarea>
+
+      <label for="ctaInput">Footer CTA</label>
+      <textarea id="ctaInput"></textarea>
+
+      <button onclick="applyCustomText()">Update visual</button>
+      <button onclick="downloadPNG()">Download PNG</button>
+
+      <div class="note">
+        Tip: keep the visual copy shorter than the caption. Let the image carry one clear idea.
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    const visuals = [
+      {
+        eyebrow: "Post 1",
+        headline: "High functioning does not always mean stable.",
+        support: "You can look productive while the system underneath is being pushed harder.",
+        cta: "Founding access opening soon.\nApplication required. No payment to apply."
+      },
+      {
+        eyebrow: "Post 2",
+        headline: "You can still get through the day. That is the trap.",
+        support: "From the outside, you may still look mostly fine. Inside, things may be getting more expensive.",
+        cta: "Built for brains under load.\nApply for founding access."
+      },
+      {
+        eyebrow: "Post 3",
+        headline: "The goal is not to push harder forever.",
+        support: "Focus still happens, but it costs more. Output still happens, but the recovery debt keeps building.",
+        cta: "Calmer clarity. Steadier focus.\nDeeper recovery."
+      },
+      {
+        eyebrow: "Post 4",
+        headline: "Not a stimulant. Not another generic nootropic stack.",
+        support: "Golden Synergy was built for people who do not want to feel artificially pushed.",
+        cta: "Application required.\nNo payment to apply."
+      },
+      {
+        eyebrow: "Post 5",
+        headline: "Some people do not need a bigger push.",
+        support: "They need a better-supported system underneath performance.",
+        cta: "If this feels uncomfortably accurate,\napply for founding access."
+      }
+    ];
+
+    const postSelect = document.getElementById("postSelect");
+    const eyebrow = document.getElementById("eyebrow");
+    const headline = document.getElementById("headline");
+    const support = document.getElementById("support");
+    const cta = document.getElementById("cta");
+
+    const headlineInput = document.getElementById("headlineInput");
+    const supportInput = document.getElementById("supportInput");
+    const ctaInput = document.getElementById("ctaInput");
+
+    function setVisual(index) {
+      const visual = visuals[index];
+
+      eyebrow.textContent = visual.eyebrow;
+      headline.textContent = visual.headline;
+      support.textContent = visual.support;
+      cta.innerHTML = visual.cta.replace(/\n/g, "<br />");
+
+      headlineInput.value = visual.headline;
+      supportInput.value = visual.support;
+      ctaInput.value = visual.cta;
+
+      headline.classList.toggle("small", visual.headline.length > 52);
+    }
+
+    function applyCustomText() {
+      headline.textContent = headlineInput.value;
+      support.textContent = supportInput.value;
+      cta.innerHTML = ctaInput.value.replace(/\n/g, "<br />");
+      headline.classList.toggle("small", headlineInput.value.length > 52);
+    }
+
+    async function downloadPNG() {
+      applyCustomText();
+
+      const capture = document.getElementById("capture");
+
+      const canvas = await html2canvas(capture, {
+        scale: 1,
+        backgroundColor: null,
+        useCORS: true,
+        width: 1080,
+        height: 1080
+      });
+
+      const link = document.createElement("a");
+      const index = Number(postSelect.value) + 1;
+      link.download = `golden-synergy-social-visual-${index}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    postSelect.addEventListener("change", function () {
+      setVisual(Number(this.value));
+    });
+
+    setVisual(0);
+  </script>
+</body>
+</html>
