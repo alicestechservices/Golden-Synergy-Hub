@@ -55,12 +55,22 @@ export default function Home() {
   const lightboxPrev = () => setLightboxIndex(i => i === null ? null : (i - 1 + PRODUCTS.length) % PRODUCTS.length);
   const lightboxNext = () => setLightboxIndex(i => i === null ? null : (i + 1) % PRODUCTS.length);
   const touchStartX = useRef<number | null>(null);
-  const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const touchStartY = useRef<number | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const delta = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(delta) > 50) { delta < 0 ? lightboxNext() : lightboxPrev(); }
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
     touchStartX.current = null;
+    touchStartY.current = null;
+    if (Math.abs(deltaY) > Math.abs(deltaX)) {
+      if (deltaY > 80) setLightboxIndex(null);
+    } else {
+      if (Math.abs(deltaX) > 50) { deltaX < 0 ? lightboxNext() : lightboxPrev(); }
+    }
   };
 
   useEffect(() => {
@@ -873,7 +883,7 @@ export default function Home() {
                   className="relative bg-black flex items-center justify-center"
                   onTouchStart={handleTouchStart}
                   onTouchEnd={handleTouchEnd}
-                  onTouchCancel={() => { touchStartX.current = null; }}
+                  onTouchCancel={() => { touchStartX.current = null; touchStartY.current = null; }}
                 >
                   <AnimatePresence mode="wait">
                     <motion.img
