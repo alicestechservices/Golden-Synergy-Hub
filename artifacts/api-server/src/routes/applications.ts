@@ -7,6 +7,7 @@ import {
   ListApplicationsResponseItem,
   UpdateApplicationStatusBody,
 } from "@workspace/api-zod";
+import { sendApprovalEmail } from "../email.js";
 
 const router: IRouter = Router();
 
@@ -89,6 +90,18 @@ router.patch("/applications/:id/status", async (req, res): Promise<void> => {
   }
 
   req.log.info({ id: updated.id, status: updated.status }, "Application status updated");
+
+  if (updated.status === "approved") {
+    sendApprovalEmail({
+      firstName: updated.firstName,
+      lastName: updated.lastName,
+      email: updated.email,
+      pathwayInterest: updated.pathwayInterest,
+    }).catch((err) => {
+      req.log.error({ err, id: updated.id }, "Failed to send approval email");
+    });
+  }
+
   res.json(ListApplicationsResponseItem.parse(updated));
 });
 
