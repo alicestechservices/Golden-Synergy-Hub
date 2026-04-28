@@ -53,9 +53,22 @@ function Generator() {
   const [canvasHeadline, setCanvasHeadline] = useState(PRESETS[0].headline);
   const [canvasSupport, setCanvasSupport] = useState(PRESETS[0].support);
   const [canvasCta, setCanvasCta] = useState(PRESETS[0].cta);
+  const [productImage, setProductImage] = useState<string | null>(null);
   const captureRef = useRef<HTMLDivElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [downloadStatus, setDownloadStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      setProductImage(ev.target?.result as string);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
 
   // Sync inputs with preset selection
   useEffect(() => {
@@ -132,6 +145,35 @@ function Generator() {
                 }}
               />
 
+              {/* Product image — right-side bleed inset */}
+              {productImage && (
+                <div
+                  className="absolute"
+                  style={{
+                    right: '76px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: '380px',
+                    height: '440px',
+                    overflow: 'hidden',
+                    borderRadius: '4px',
+                    boxShadow: '0 8px 48px rgba(45,36,24,0.18)',
+                  }}
+                >
+                  <img
+                    src={productImage}
+                    alt="Product"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block',
+                    }}
+                    crossOrigin="anonymous"
+                  />
+                </div>
+              )}
+
               {/* Inner border */}
               <div 
                 className="image-inner relative w-full h-full flex flex-col justify-between"
@@ -164,7 +206,7 @@ function Generator() {
                 </div>
 
                 {/* Content block (middle) */}
-                <div className="w-full relative z-10">
+                <div className="w-full relative z-10" style={{ maxWidth: productImage ? '580px' : undefined }}>
                   <div 
                     style={{
                       color: '#b88a3a',
@@ -198,7 +240,7 @@ function Generator() {
                       lineHeight: 1.28,
                       letterSpacing: '-0.02em',
                       color: '#71695e',
-                      maxWidth: '760px'
+                      maxWidth: productImage ? '560px' : '760px'
                     }}
                   >
                     {canvasSupport}
@@ -218,7 +260,8 @@ function Generator() {
                       fontSize: '24px',
                       lineHeight: 1.25,
                       color: '#2d2418',
-                      fontWeight: 500
+                      fontWeight: 500,
+                      maxWidth: productImage ? '520px' : undefined
                     }}
                   >
                     {canvasCta.split('\n').map((line, i) => (
@@ -292,6 +335,51 @@ function Generator() {
                 value={cta}
                 onChange={(e) => setCta(e.target.value)}
               />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="text-xs uppercase tracking-wider text-[#C9A96E] font-bold">Product Image</label>
+              <input
+                ref={imageInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageUpload}
+              />
+              {productImage ? (
+                <div className="flex flex-col gap-2">
+                  <img
+                    src={productImage}
+                    alt="Product preview"
+                    className="w-full h-[120px] object-cover border border-[#C9A96E]/30"
+                  />
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => imageInputRef.current?.click()}
+                      className="flex-1 bg-[#0A0A0A] border border-[#C9A96E]/30 text-[#C9A96E] text-sm py-2 px-3 hover:border-[#C9A96E] transition-colors"
+                    >
+                      Replace
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setProductImage(null)}
+                      className="flex-1 bg-[#0A0A0A] border border-red-500/30 text-red-400 text-sm py-2 px-3 hover:border-red-500 transition-colors"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => imageInputRef.current?.click()}
+                  className="w-full bg-[#0A0A0A] border border-dashed border-[#C9A96E]/30 text-[#C9A96E]/70 text-sm py-4 px-3 hover:border-[#C9A96E] hover:text-[#C9A96E] transition-colors"
+                >
+                  + Upload image
+                </button>
+              )}
+              <p className="text-xs text-[#E5E0D8]/40">Image appears on the right side of the canvas.</p>
             </div>
           </div>
 
