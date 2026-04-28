@@ -306,31 +306,31 @@ export default function Home() {
             {
               name: "Calm Focus",
               badge: "Daytime Performance",
-              img: "https://www.cannonbalm.com.au/cdn/shop/files/619F0991-C17B-43C7-92E9-E24FF0255543.jpg",
+              img: "https://www.cannonbalm.com.au/cdn/shop/files/619F0991-C17B-43C7-92E9-E24FF0255543.jpg?width=1200&quality=90",
               desc: "Daily clarity without the usual edge. Built to support steady cognition, composure & cleaner focus under pressure."
             },
             {
               name: "High Gear",
               badge: "Daytime Performance",
-              img: "https://www.cannonbalm.com.au/cdn/shop/files/9E7B0B34-0FA0-43CF-8962-2A885F753E09.jpg",
+              img: "https://www.cannonbalm.com.au/cdn/shop/files/9E7B0B34-0FA0-43CF-8962-2A885F753E09.jpg?width=1200&quality=90",
               desc: "For demanding days, high complexity & sustained output. Built to support elevated mental & physical drive with more control than a typical energy formula."
             },
             {
               name: "Sleep Easy",
               badge: "Night Recovery",
-              img: "https://www.cannonbalm.com.au/cdn/shop/files/7963D51A-F95D-4764-8747-3A59C6D5C5A7.jpg",
+              img: "https://www.cannonbalm.com.au/cdn/shop/files/7963D51A-F95D-4764-8747-3A59C6D5C5A7.jpg?width=1200&quality=90",
               desc: "Night-time recovery support for a system that's been under load. Built to support calmer evenings, deeper sleep & better next-day recovery."
             }
           ].map((product, i) => (
             <Reveal key={product.name} delay={i * 0.2}>
               <div className="bg-[#111111] border border-primary/20 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500">
-                <div className="relative aspect-square p-8 flex items-center justify-center bg-black/50 border-b border-primary/10">
+                <div className="relative aspect-square flex items-center justify-center bg-black/50 border-b border-primary/10 overflow-hidden">
                   <div className="absolute top-4 left-4 border border-primary/30 px-2 py-1 bg-black/80 backdrop-blur">
                     <span className="font-sans text-[10px] tracking-widest text-primary uppercase">
                       {product.badge}
                     </span>
                   </div>
-                  <img src={product.img} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out" />
+                  <img src={product.img} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-out" style={{ imageRendering: "auto" }} />
                 </div>
                 <div className="p-8 flex flex-col flex-grow">
                   <h3 className="font-serif text-2xl text-primary mb-4">{product.name}</h3>
