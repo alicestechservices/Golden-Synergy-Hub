@@ -54,6 +54,7 @@ function Generator() {
   const [canvasSupport, setCanvasSupport] = useState(PRESETS[0].support);
   const [canvasCta, setCanvasCta] = useState(PRESETS[0].cta);
   const [productImage, setProductImage] = useState<string | null>(null);
+  const [imagePosition, setImagePosition] = useState<"right" | "left" | "background">("right");
   const captureRef = useRef<HTMLDivElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -145,12 +146,24 @@ function Generator() {
                 }}
               />
 
-              {/* Product image — right-side bleed inset */}
-              {productImage && (
+              {/* Product image */}
+              {productImage && imagePosition === "background" && (
+                <>
+                  <img
+                    src={productImage}
+                    alt="Product"
+                    className="absolute inset-0"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    crossOrigin="anonymous"
+                  />
+                  <div className="absolute inset-0" style={{ background: 'rgba(251,248,241,0.72)' }} />
+                </>
+              )}
+              {productImage && (imagePosition === "right" || imagePosition === "left") && (
                 <div
                   className="absolute"
                   style={{
-                    right: '76px',
+                    ...(imagePosition === "right" ? { right: '76px' } : { left: '76px' }),
                     top: '50%',
                     transform: 'translateY(-50%)',
                     width: '380px',
@@ -163,12 +176,7 @@ function Generator() {
                   <img
                     src={productImage}
                     alt="Product"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      display: 'block',
-                    }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     crossOrigin="anonymous"
                   />
                 </div>
@@ -206,7 +214,10 @@ function Generator() {
                 </div>
 
                 {/* Content block (middle) */}
-                <div className="w-full relative z-10" style={{ maxWidth: productImage ? '580px' : undefined }}>
+                <div className="w-full relative z-10" style={{
+                  ...(productImage && imagePosition === "right" ? { maxWidth: '580px' } : {}),
+                  ...(productImage && imagePosition === "left" ? { marginLeft: 'auto', maxWidth: '540px' } : {}),
+                }}>
                   <div 
                     style={{
                       color: '#b88a3a',
@@ -240,7 +251,7 @@ function Generator() {
                       lineHeight: 1.28,
                       letterSpacing: '-0.02em',
                       color: '#71695e',
-                      maxWidth: productImage ? '560px' : '760px'
+                      maxWidth: (productImage && imagePosition !== "background") ? '560px' : '760px'
                     }}
                   >
                     {canvasSupport}
@@ -261,7 +272,7 @@ function Generator() {
                       lineHeight: 1.25,
                       color: '#2d2418',
                       fontWeight: 500,
-                      maxWidth: productImage ? '520px' : undefined
+                      maxWidth: (productImage && imagePosition !== "background") ? '520px' : undefined
                     }}
                   >
                     {canvasCta.split('\n').map((line, i) => (
@@ -379,7 +390,27 @@ function Generator() {
                   + Upload image
                 </button>
               )}
-              <p className="text-xs text-[#E5E0D8]/40">Image appears on the right side of the canvas.</p>
+              {productImage && (
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs uppercase tracking-wider text-[#C9A96E]/70">Position</label>
+                  <div className="flex gap-0">
+                    {(["right", "left", "background"] as const).map((pos) => (
+                      <button
+                        key={pos}
+                        type="button"
+                        onClick={() => setImagePosition(pos)}
+                        className={`flex-1 py-2 text-xs uppercase tracking-wider transition-colors border ${
+                          imagePosition === pos
+                            ? "bg-[#C9A96E] text-[#0A0A0A] border-[#C9A96E] font-bold"
+                            : "bg-[#0A0A0A] text-[#C9A96E]/60 border-[#C9A96E]/30 hover:border-[#C9A96E]/60"
+                        }`}
+                      >
+                        {pos === "background" ? "BG" : pos.charAt(0).toUpperCase() + pos.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
