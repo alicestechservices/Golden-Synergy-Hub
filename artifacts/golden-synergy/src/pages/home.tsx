@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -54,6 +54,14 @@ export default function Home() {
 
   const lightboxPrev = () => setLightboxIndex(i => i === null ? null : (i - 1 + PRODUCTS.length) % PRODUCTS.length);
   const lightboxNext = () => setLightboxIndex(i => i === null ? null : (i + 1) % PRODUCTS.length);
+  const touchStartX = useRef<number | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(delta) > 50) { delta < 0 ? lightboxNext() : lightboxPrev(); }
+    touchStartX.current = null;
+  };
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -861,7 +869,12 @@ export default function Home() {
                   </button>
                 </div>
                 {/* Image with prev/next arrows */}
-                <div className="relative bg-black flex items-center justify-center">
+                <div
+                  className="relative bg-black flex items-center justify-center"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                  onTouchCancel={() => { touchStartX.current = null; }}
+                >
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={lightboxIndex}
@@ -908,7 +921,7 @@ export default function Home() {
                     ))}
                   </div>
                   <p className="text-center text-[10px] tracking-widest text-white/25 uppercase">
-                    ← → to browse · Esc to close
+                    ← → to browse · swipe to browse · Esc to close
                   </p>
                 </div>
               </motion.div>
