@@ -89,12 +89,16 @@ export default function Home() {
   }, [lightboxIndex]);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-primary selection:text-black">
+    <div className="site-shell min-h-screen bg-[#0A0A0A] text-white selection:bg-primary selection:text-black">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-white/5 py-4">
+      <nav className="premium-nav fixed top-0 left-0 right-0 z-50 py-4">
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-          <div className="font-serif text-primary text-xl tracking-wide">
-            Golden Synergy
+          <div className="flex items-center gap-3">
+            <span className="brand-mark" aria-hidden="true">GS</span>
+            <div className="font-serif text-primary text-xl tracking-wide">
+              Golden Synergy
+            </div>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <Link href="/process">
@@ -124,7 +128,8 @@ export default function Home() {
       </nav>
 
       {/* SECTION 1: Hero */}
-      <section className="pt-24 pb-12 md:pt-28 md:pb-16 px-4 md:px-8 max-w-7xl mx-auto">
+      <main id="main-content">
+      <section className="hero-section pt-28 pb-16 md:pt-36 md:pb-24 px-4 md:px-8 max-w-7xl mx-auto relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
@@ -138,7 +143,7 @@ export default function Home() {
               </span>
             </div>
             
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-[80px] text-primary leading-[1.1] tracking-tight">
+            <h1 className="gold-text font-serif text-5xl md:text-7xl lg:text-[88px] leading-[1.02] tracking-tight">
               Golden Synergy
             </h1>
             
@@ -184,7 +189,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.2 }}
             className="space-y-6"
           >
-            <div className="aspect-[4/5] md:aspect-square w-full bg-[#111111] overflow-hidden relative border border-white/5">
+            <div className="hero-image-frame aspect-[4/5] md:aspect-square w-full bg-[#111111] overflow-hidden relative">
               <img 
                 src="https://cdn.shopify.com/s/files/1/0595/8932/8977/files/Top_of_landing_page.png" 
                 alt="Golden Synergy Products" 
@@ -384,7 +389,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {PRODUCTS.map((product, i) => (
             <Reveal key={product.name} delay={i * 0.2}>
-              <div className="bg-[#111111] border border-primary/20 h-full flex flex-col group hover:border-primary/50 transition-colors duration-500">
+              <div className="product-card bg-[#111111] border border-primary/20 h-full flex flex-col group transition-all duration-500">
                 <button
                   type="button"
                   aria-label={`View ${product.name} image`}
@@ -848,6 +853,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      </main>
 
       {/* Lightbox */}
       <AnimatePresence>
